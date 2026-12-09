@@ -1,0 +1,13 @@
+[
+  {
+    "appointment_id": "J001",
+    "job_id": "J001",
+    "customer_id": "C001",
+    "customer_name": "Alex Sample",
+    "vehicle_id": "V001",
+    "vehicle_registration": "DEMO-123",
+    "service_date": "2026-12-04",
+    "complaint": "Routine inspection",
+    "status": "Pending"
+  }
+]

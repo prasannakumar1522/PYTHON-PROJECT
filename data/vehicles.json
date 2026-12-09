@@ -1,0 +1,9 @@
+[
+	{
+		"vehicle_id": "V001",
+		"customer_id": "C001",
+		"registration_number": "DEMO-123",
+		"model": "Sample Hatchback",
+		"kilometres": 32000
+	}
+]

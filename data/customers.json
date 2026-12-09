@@ -1,0 +1,17 @@
+[
+  {
+    "customer_id": "C001",
+    "name": "Alex Sample",
+    "phone": "555-0101"
+  },
+  {
+    "customer_id": "C002",
+    "name": "dfghjk",
+    "phone": "34567890-"
+  },
+  {
+    "customer_id": "C003",
+    "name": "prassu",
+    "phone": "8989-9898"
+  }
+]

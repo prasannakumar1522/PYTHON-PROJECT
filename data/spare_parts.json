@@ -1,0 +1,14 @@
+[
+  {
+    "part_id": "P001",
+    "name": "Sample oil filter",
+    "price": 12.5,
+    "quantity": 5
+  },
+  {
+    "part_id": "P002",
+    "name": "engine light",
+    "price": 4500.0,
+    "quantity": 25
+  }
+]

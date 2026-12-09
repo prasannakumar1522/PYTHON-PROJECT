@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172522">
+  <title>Northline | Service Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Northline dashboard">
+        <span class="brand-mark"><i data-lucide="gauge"></i></span>
+        <span class="brand-copy"><strong>NORTHLINE</strong><small>VEHICLE SERVICE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+        <button class="nav-link" data-view="appointments"><i data-lucide="calendar-days"></i><span>Appointments</span><b id="pendingBadge">0</b></button>
+        <button class="nav-link" data-view="jobs"><i data-lucide="clipboard-list"></i><span>Job cards</span></button>
+        <div class="side-label nav-group-label">DIRECTORY</div>
+        <button class="nav-link" data-view="customers"><i data-lucide="users-round"></i><span>Customers</span></button>
+        <button class="nav-link" data-view="vehicles"><i data-lucide="car-front"></i><span>Vehicles</span></button>
+        <button class="nav-link" data-view="mechanics"><i data-lucide="wrench"></i><span>Mechanics</span></button>
+        <div class="side-label nav-group-label">MANAGEMENT</div>
+        <button class="nav-link" data-view="parts"><i data-lucide="boxes"></i><span>Parts inventory</span></button>
+        <button class="nav-link" data-view="invoices"><i data-lucide="receipt-text"></i><span>Invoices</span></button>
+        <button class="nav-link" data-view="reports"><i data-lucide="chart-no-axes-combined"></i><span>Reports</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="shop-status"><span class="live-dot"></span><span><strong>Workshop open</strong><small>Monday - Saturday</small></span></div>
+        <div class="user-chip"><div class="avatar">NL</div><span><strong>Service desk</strong><small>Operations team</small></span><i data-lucide="chevrons-up-down"></i></div>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="crumb"><span>Northline Garage</span><i data-lucide="chevron-right"></i><strong id="pageTitle">Overview</strong></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" id="refreshButton" title="Refresh data" aria-label="Refresh data"><i data-lucide="refresh-cw"></i></button><button class="top-avatar" title="Service desk">NL</button></div>
+      </header>
+      <section id="viewRoot" class="view-root" aria-live="polite"></section>
+      <footer class="app-footer"><span>Northline Service Operations</span><span>Workshop management · Local workspace</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">RECORD</span><h2 id="modalTitle">Add record</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close dialog"><i data-lucide="x"></i></button></div>
+      <form id="recordForm"><div class="form-fields" id="formFields"></div><div class="form-error" id="formError" role="alert"></div><div class="modal-actions"><button type="button" class="button button-quiet" data-action="close-modal">Cancel</button><button type="submit" class="button button-primary"><i data-lucide="check"></i><span>Save record</span></button></div></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
